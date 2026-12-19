@@ -2,65 +2,511 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#210d13">
-  <meta name="description" content="Discover Shree Mukesh Special namkeen and order directly on WhatsApp.">
-  <title>Shree Mukesh Special | Premium Namkeen</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21140f">
+  <meta name="description" content="Discover Shree Mukesh Special snacks and contact us to order.">
+  <title>Shree Mukesh Special</title>
   <style>
-    :root{--bg:#16090e;--panel:#241018;--gold:#d9b66b;--cream:#fff4df;--muted:#c8b9ad;--line:#60402e}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,'Times New Roman',serif}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-    header{position:sticky;top:0;z-index:5;background:#16090eed;border-bottom:1px solid #60402e}
-    .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}.brand{font-size:19px;font-weight:bold;letter-spacing:1px;color:var(--gold)}
-    nav{display:flex;gap:20px;align-items:center;font:14px Arial,sans-serif;color:var(--muted)}nav a:hover{color:var(--gold)}
-    .btn{display:inline-block;border:1px solid var(--gold);background:linear-gradient(135deg,#e4c77f,#a77a35);color:#210d13;padding:12px 18px;border-radius:30px;font:700 14px Arial,sans-serif;cursor:pointer}
-    .btn.secondary{background:transparent;color:var(--gold)}.hero{padding:76px 0 66px;background:radial-gradient(ellipse at 80% 20%,#63332277,transparent 48%),linear-gradient(120deg,#1b0a11,#30141d)}
-    .eyebrow{color:var(--gold);letter-spacing:4px;font:12px Arial,sans-serif;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,70px);line-height:1.05;margin:16px 0}.hero p{max-width:580px;color:var(--muted);font:16px/1.7 Arial,sans-serif}
-    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.ornament{color:var(--gold);font-size:24px;letter-spacing:8px;margin-top:28px}
-    section{padding:60px 0}.section-head{text-align:center;margin-bottom:32px}.section-head h2{font-size:34px;margin:8px}.section-head p{color:var(--muted);font:14px Arial,sans-serif}
-    .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.product{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-    .product-art{height:220px;background:linear-gradient(135deg,#4a241d,#1b0b11);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:30px;letter-spacing:2px;text-align:center;padding:20px}
-    .product-art img{width:100%;height:100%;object-fit:cover}.product-info{padding:22px}.product-info h3{font-size:25px;margin:0 0 8px}.product-info p{color:var(--muted);font:14px/1.6 Arial,sans-serif}
-    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{padding:22px;border:1px solid var(--line);border-radius:14px;background:#211018;text-align:center}.feature b{display:block;color:var(--gold);margin-bottom:8px}.feature span{font:13px/1.5 Arial,sans-serif;color:var(--muted)}
-    .contact-box{background:linear-gradient(135deg,#2b121c,#1b0b11);border:1px solid var(--line);border-radius:20px;padding:30px;text-align:center}.contact-box p{color:var(--muted);font:15px/1.7 Arial,sans-serif}
-    footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font:12px Arial,sans-serif;text-align:center}
-    .lang{background:transparent;color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:8px 10px}
-    @media(max-width:700px){nav{gap:10px;font-size:12px}.nav{flex-wrap:wrap}.brand{font-size:16px}.products{grid-template-columns:1fr}.features{grid-template-columns:1fr}.hero{padding:58px 0}}
+    :root {
+      --bg: #fffaf2;
+      --ink: #28170f;
+      --muted: #725e52;
+      --wine: #641c24;
+      --gold: #dfb96f;
+      --cream: #fff8eb;
+      --line: #eadcc8;
+      --shadow: 0 16px 40px rgba(55, 29, 16, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(40, 23, 15, .96);
+      color: white; backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .nav {
+      max-width: 1160px; margin: auto; padding: 13px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .brand { color: var(--gold); font-weight: 850; letter-spacing: .04em; font-size: 1.08rem; }
+    .navlinks { display: flex; align-items: center; gap: 20px; font-size: .94rem; }
+    .navlinks a:hover { color: var(--gold); }
+    .lang {
+      border: 1px solid var(--gold); color: var(--gold); background: transparent;
+      border-radius: 999px; padding: 7px 13px; cursor: pointer; white-space: nowrap;
+    }
+    .hero {
+      min-height: 520px; display: grid; place-items: center; text-align: center;
+      padding: 80px 22px; color: white; position: relative; overflow: hidden;
+      background: radial-gradient(circle at 15% 15%, #9d572c 0, transparent 32%),
+                  radial-gradient(circle at 85% 75%, #8a3d2d 0, transparent 30%),
+                  linear-gradient(135deg, #24130e, #641c24 58%, #32160f);
+    }
+    .hero:before, .hero:after {
+      content: ""; position: absolute; width: 280px; height: 280px; border: 1px solid rgba(223,185,111,.25);
+      border-radius: 50%; animation: orbit 18s linear infinite;
+    }
+    .hero:before { top: -130px; left: -90px; }
+    .hero:after { bottom: -170px; right: -80px; width: 390px; height: 390px; animation-direction: reverse; }
+    .hero-inner { position: relative; z-index: 1; max-width: 820px; animation: rise .9s ease both; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .2em; font-size: .78rem; font-weight: 800; }
+    h1 { font-size: clamp(2.5rem, 7vw, 5.2rem); line-height: 1.05; margin: 15px 0; }
+    .hero p { color: #f7e9d8; font-size: 1.1rem; max-width: 650px; margin: 0 auto 28px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      border: 0; border-radius: 999px; padding: 12px 21px; font-weight: 800;
+      background: var(--gold); color: #28170f; cursor: pointer; transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,.18); }
+    .btn-outline { background: transparent; color: white; border: 1px solid var(--gold); margin-left: 8px; }
+    section { padding: 76px 22px; }
+    .wrap { max-width: 1160px; margin: auto; }
+    .section-head { text-align: center; margin: 0 auto 34px; max-width: 700px; }
+    .section-head .eyebrow { color: var(--wine); }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 8px 0 12px; }
+    .section-head p, .muted { color: var(--muted); }
+    .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 25px 0 30px; }
+    .filter {
+      border: 1px solid var(--line); background: white; color: var(--wine); padding: 9px 17px;
+      border-radius: 999px; cursor: pointer; font-weight: 700;
+    }
+    .filter.active, .filter:hover { background: var(--wine); color: white; border-color: var(--wine); }
+    .products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .product {
+      background: white; border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+      box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s;
+    }
+    .product:hover { transform: translateY(-7px); box-shadow: 0 22px 48px rgba(55,29,16,.17); }
+    .product img { width: 100%; height: 255px; display: block; object-fit: contain; background: #f7eee2; padding: 12px; }
+    .product-body { padding: 20px; }
+    .product h3 { margin: 0 0 7px; font-size: 1.25rem; color: var(--wine); }
+    .product p { margin: 0 0 16px; color: var(--muted); }
+    .small-btn { padding: 9px 15px; font-size: .9rem; }
+    .gallery-note { text-align: center; margin-top: 22px; color: var(--muted); font-size: .92rem; }
+    .about-band { background: #f3e8d8; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+    .about-art {
+      min-height: 280px; border-radius: 24px; display: grid; place-items: center; text-align: center;
+      padding: 30px; color: var(--gold); background: linear-gradient(145deg, #35180f, #641c24);
+      box-shadow: var(--shadow); font-size: 1.5rem; font-weight: 850;
+    }
+    .review-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-bottom: 28px; }
+    .review-card { border: 1px dashed #c9b69f; border-radius: 16px; padding: 20px; background: #fffdf9; }
+    .stars { color: #b77b16; letter-spacing: .12em; font-size: 1.1rem; }
+    .review-card p { color: var(--muted); margin: 8px 0 0; }
+    .review-form {
+      max-width: 720px; margin: auto; padding: 25px; border-radius: 20px;
+      background: #f6ecdf; border: 1px solid var(--line);
+    }
+    .review-form label { display: block; font-weight: 750; margin: 12px 0 6px; }
+    .review-form input, .review-form textarea {
+      width: 100%; border: 1px solid #d9c7b2; background: white; border-radius: 10px; padding: 11px 12px;
+    }
+    .rating-pick { display: flex; gap: 8px; flex-direction: row-reverse; justify-content: flex-end; }
+    .rating-pick input { display: none; }
+    .rating-pick label { margin: 0; font-size: 1.8rem; color: #c9b69f; cursor: pointer; }
+    .rating-pick label:hover, .rating-pick label:hover ~ label,
+    .rating-pick input:checked ~ label { color: #b77b16; }
+    .contact { background: #28170f; color: white; }
+    .contact .section-head .eyebrow { color: var(--gold); }
+    .contact .section-head p { color: #e4d2c1; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 25px; }
+    .contact-card, .map-card { border: 1px solid rgba(223,185,111,.35); border-radius: 18px; padding: 24px; background: rgba(255,255,255,.05); }
+    .contact-card p { color: #eadccd; }
+    .contact-card .btn { margin-top: 8px; }
+    .map-card iframe { width: 100%; height: 300px; border: 0; border-radius: 12px; background: #eee; }
+    .map-help { color: #eadccd; font-size: .88rem; }
+    footer { text-align: center; background: #1a0f0b; color: #d9c6b4; padding: 22px; font-size: .9rem; }
+    .whatsapp-float {
+      position: fixed; right: 18px; bottom: 18px; z-index: 30; background: #1fa855; color: white;
+      padding: 13px 18px; border-radius: 999px; font-weight: 850; box-shadow: 0 8px 25px #0003;
+    }
+
+    /* Separate mini-games section */
+    .games-section { background: linear-gradient(180deg, #fff8eb, #f3e8d8); }
+    .games-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+    .game-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); }
+    .game-card h3 { color: var(--wine); margin: 0 0 8px; font-size: 1.3rem; }
+    .game-card p { color: var(--muted); }
+    .game-stage { min-height: 110px; border-radius: 14px; background: #fff8eb; border: 1px dashed #d7bd91; display: grid; place-items: center; padding: 16px; margin: 14px 0; text-align: center; }
+    .game-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .game-actions .btn { padding: 9px 15px; }
+    .game-score { font-weight: 800; color: var(--wine); }
+    .memory-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; width: 100%; max-width: 300px; }
+    .memory-tile { min-height: 54px; border: 1px solid var(--line); border-radius: 10px; background: #641c24; color: white; font-size: 1.4rem; cursor: pointer; }
+    .memory-tile:disabled { background: #f3e8d8; color: var(--ink); cursor: default; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    .quiz-options button { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: white; color: var(--ink); cursor: pointer; }
+    .wheel { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-weight: 900; color: white; background: conic-gradient(#641c24 0 25%,#dfb96f 25% 50%,#8a3d2d 50% 75%,#b77b16 75%); border: 7px solid white; box-shadow: 0 0 0 2px var(--line); }
+    @media (max-width:780px) { .games-grid { grid-template-columns: 1fr; } }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @keyframes rise { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: none; } }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    @media (max-width: 780px) {
+      .nav { flex-wrap: wrap; }
+      .navlinks { order: 3; width: 100%; justify-content: center; gap: 14px; flex-wrap: wrap; font-size: .86rem; }
+      .products, .review-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      section { padding: 58px 16px; }
+      .products, .review-grid { grid-template-columns: 1fr; }
+      .product img { height: 235px; }
+      .btn-outline { margin: 10px 0 0; }
+      .hero { min-height: 470px; }
+    }
   </style>
 </head>
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="#">✦ SHREE MUKESH SPECIAL</a>
-  <nav><a href="#products" data-en="Products" data-hi="उत्पाद">Products</a><a href="#about" data-en="About" data-hi="हमारे बारे में">About</a><a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a></nav>
-  <select class="lang" id="language" aria-label="Choose language"><option value="en">English</option><option value="hi">हिन्दी</option></select>
-</div></header>
-<main>
-  <div class="hero"><div class="wrap">
-    <div class="eyebrow" data-en="A taste worth sharing" data-hi="स्वाद जो सबके साथ बाँटें">A taste worth sharing</div>
-    <h1 data-en="Tradition in every<br>crunch." data-hi="हर कुरकुरे स्वाद में<br>परंपरा।">Tradition in every<br>crunch.</h1>
-    <p data-en="Discover the savoury favourites from Shree Mukesh Special. Explore our products and place your order directly with us." data-hi="श्री मुकेश स्पेशल के स्वादिष्ट नमकीन का आनंद लें। हमारे उत्पाद देखें और सीधे हमसे ऑर्डर करें।">Discover the savoury favourites from Shree Mukesh Special. Explore our products and place your order directly with us.</p>
-    <div class="hero-actions"><a class="btn" href="https://wa.me/919334068022" target="_blank" rel="noopener" data-en="Order on WhatsApp" data-hi="WhatsApp पर ऑर्डर करें">Order on WhatsApp</a><a class="btn secondary" href="#products" data-en="Explore products" data-hi="उत्पाद देखें">Explore products</a></div>
-    <div class="ornament">✧ ━━━━━ ✧</div>
-  </div></div>
-  <section id="products"><div class="wrap">
-    <div class="section-head"><div class="eyebrow" data-en="Our selection" data-hi="हमारी पेशकश">Our selection</div><h2 data-en="Made to be enjoyed" data-hi="हर मौके का स्वाद">Made to be enjoyed</h2><p data-en="Choose a favourite and message us to order." data-hi="अपना पसंदीदा चुनें और ऑर्डर के लिए हमें संदेश भेजें।">Choose a favourite and message us to order.</p></div>
-    <div class="products">
-      <article class="product"><div class="product-art"><img src="images/jhal-mixture-poster.png" alt="Jhal Mixture" onerror="this.remove();this.parentElement.textContent='✦ JHAL MIXTURE ✦'"></div><div class="product-info"><h3>Jhal Mixture</h3><p data-en="A savoury favourite from Shree Mukesh Special." data-hi="श्री मुकेश स्पेशल का स्वादिष्ट पसंदीदा नमकीन।">A savoury favourite from Shree Mukesh Special.</p><a class="btn" href="https://wa.me/919334068022?text=Hello%2C%20I%20want%20to%20order%20Jhal%20Mixture." target="_blank" rel="noopener" data-en="Enquire / Order" data-hi="जानकारी / ऑर्डर">Enquire / Order</a></div></article>
-      <article class="product"><div class="product-art"><img src="images/hing-mixture-promo.png" alt="Hing Mixture" onerror="this.remove();this.parentElement.textContent='✦ HING MIXTURE ✦'"></div><div class="product-info"><h3>Hing Mixture</h3><p data-en="Discover the distinctive taste of Hing Mixture." data-hi="हींग मिक्सचर का खास स्वाद चखें।">Discover the distinctive taste of Hing Mixture.</p><a class="btn" href="https://wa.me/919334068022?text=Hello%2C%20I%20want%20to%20order%20Hing%20Mixture." target="_blank" rel="noopener" data-en="Enquire / Order" data-hi="जानकारी / ऑर्डर">Enquire / Order</a></div></article>
-    </div>
-  </div></section>
-  <section id="about"><div class="wrap"><div class="section-head"><div class="eyebrow" data-en="Why choose us" data-hi="हमें क्यों चुनें">Why choose us</div><h2 data-en="The Shree Mukesh Special experience" data-hi="श्री मुकेश स्पेशल का अनुभव">The Shree Mukesh Special experience</h2></div>
-    <div class="features"><div class="feature"><b>✦ Quality</b><span data-en="A focus on flavour and customer satisfaction." data-hi="स्वाद और ग्राहक संतुष्टि पर ध्यान।">A focus on flavour and customer satisfaction.</span></div><div class="feature"><b>✦ Easy ordering</b><span data-en="Contact us directly by phone or WhatsApp." data-hi="फोन या WhatsApp से सीधे संपर्क करें।">Contact us directly by phone or WhatsApp.</span></div><div class="feature"><b>✦ Personal service</b><span data-en="Speak with us about your order." data-hi="अपने ऑर्डर के बारे में हमसे बात करें।">Speak with us about your order.</span></div></div>
-  </div></section>
-  <section id="contact"><div class="wrap"><div class="contact-box"><div class="eyebrow" data-en="Get in touch" data-hi="संपर्क करें">Get in touch</div><h2 data-en="Ready to order?" data-hi="ऑर्डर करना चाहते हैं?">Ready to order?</h2><p data-en="Call or WhatsApp us. We would be happy to help with your order." data-hi="हमें कॉल या WhatsApp करें। आपके ऑर्डर में मदद करके खुशी होगी।">Call or WhatsApp us. We would be happy to help with your order.</p><p><strong>9334068022</strong></p><div class="hero-actions" style="justify-content:center"><a class="btn" href="tel:+919334068022" data-en="Call now" data-hi="अभी कॉल करें">Call now</a><a class="btn secondary" href="https://wa.me/919334068022" target="_blank" rel="noopener" data-en="WhatsApp us" data-hi="WhatsApp करें">WhatsApp us</a><a class="btn secondary" href="https://maps.app.goo.gl/sGbBBCdXpC2apt6E6" target="_blank" rel="noopener" data-en="Open Google Maps" data-hi="Google Maps खोलें">Open Google Maps</a></div></div></div></section>
-</main>
-<footer><div class="wrap">© <span id="year"></span> Shree Mukesh Special. All rights reserved.</div></footer>
-<script>
-  const lang=document.getElementById('language');
-  lang.addEventListener('change',()=>{const hi=lang.value==='hi';document.documentElement.lang=hi?'hi':'en';document.querySelectorAll('[data-en]').forEach(el=>{const value=el.getAttribute(hi?'data-hi':'data-en');if(value!==null)el.innerHTML=value;});});
-  document.getElementById('year').textContent=new Date().getFullYear();
-  if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script>
-</body></html>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">SHREE MUKESH SPECIAL</a>
+      <div class="navlinks">
+        <a href="#home" data-en="Home" data-hi="होम">Home</a>
+        <a href="#products" data-en="Products" data-hi="उत्पाद">Products</a>
+        <a href="#games" data-en="Games" data-hi="खेल">Games</a>
+        <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
+        <a href="#reviews" data-en="Reviews" data-hi="समीक्षाएँ">Reviews</a>
+        <a href="#contact" data-en="Contact" data-hi="संपर्क">Contact</a>
+      </div>
+      <button class="lang" id="languageToggle" type="button" aria-label="Change language">हिंदी</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow" data-en="A taste to discover" data-hi="स्वाद जो याद रह जाए">A taste to discover</div>
+        <h1 data-en="Shree Mukesh Special" data-hi="श्री मुकेश स्पेशल">Shree Mukesh Special</h1>
+        <p data-en="Explore our special snacks and get in touch to place your order." data-hi="हमारे खास नमकीन का आनंद लें और ऑर्डर करने के लिए हमसे संपर्क करें।">Explore our special snacks and get in touch to place your order.</p>
+        <a class="btn" href="https://wa.me/919334068022" target="_blank" rel="noopener" data-en="Order on WhatsApp" data-hi="व्हाट्सऐप पर ऑर्डर करें">Order on WhatsApp</a>
+        <a class="btn btn-outline" href="#products" data-en="Explore products" data-hi="उत्पाद देखें">Explore products</a>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow" data-en="Our selection" data-hi="हमारी पसंद">Our selection</div>
+          <h2 data-en="Explore Our Products" data-hi="हमारे उत्पाद देखें">Explore Our Products</h2>
+          <p data-en="Choose a category to browse our product photographs." data-hi="उत्पादों की तस्वीरें देखने के लिए एक श्रेणी चुनें।">Choose a category to browse our product photographs.</p>
+        </div>
+        <div class="filters reveal" aria-label="Product categories">
+          <button class="filter active" data-filter="all" data-en="All" data-hi="सभी">All</button>
+          <button class="filter" data-filter="mixture" data-en="Mixture" data-hi="मिक्सचर">Mixture</button>
+          <button class="filter" data-filter="special" data-en="Special" data-hi="स्पेशल">Special</button>
+          <button class="filter" data-filter="packaging" data-en="Packaging" data-hi="पैकेजिंग">Packaging</button>
+        </div>
+        <div class="products">
+          <article class="product reveal" data-category="mixture">
+            <img src="images/jhal-mixture-poster.png" alt="Jhal Mixture product photograph" loading="lazy">
+            <div class="product-body">
+              <h3 data-en="Jhal Mixture" data-hi="झाल मिक्सचर">Jhal Mixture</h3>
+              <p data-en="Discover our Jhal Mixture." data-hi="हमारा झाल मिक्सचर देखें।">Discover our Jhal Mixture.</p>
+              <a class="btn small-btn" href="https://wa.me/919334068022?text=I%20am%20interested%20in%20Jhal%20Mixture" target="_blank" rel="noopener" data-en="Enquire now" data-hi="अभी पूछताछ करें">Enquire now</a>
+            </div>
+          </article>
+          <article class="product reveal" data-category="special">
+            <img src="images/hing-mixture-promo.png" alt="Hing Mixture product photograph" loading="lazy">
+            <div class="product-body">
+              <h3 data-en="Hing Mixture" data-hi="हींग मिक्सचर">Hing Mixture</h3>
+              <p data-en="Discover our Hing Mixture." data-hi="हमारा हींग मिक्सचर देखें।">Discover our Hing Mixture.</p>
+              <a class="btn small-btn" href="https://wa.me/919334068022?text=I%20am%20interested%20in%20Hing%20Mixture" target="_blank" rel="noopener" data-en="Enquire now" data-hi="अभी पूछताछ करें">Enquire now</a>
+            </div>
+          </article>
+          <article class="product reveal" data-category="packaging">
+            <img src="images/hing-mixture-pack-back.jpg" alt="Hing Mixture packet back photograph" loading="lazy">
+            <div class="product-body">
+              <h3 data-en="Product Packaging" data-hi="उत्पाद पैकेजिंग">Product Packaging</h3>
+              <p data-en="View the product packet details." data-hi="उत्पाद पैकेट का विवरण देखें।">View the product packet details.</p>
+              <a class="btn small-btn" href="https://wa.me/919334068022" target="_blank" rel="noopener" data-en="Ask us" data-hi="हमसे पूछें">Ask us</a>
+            </div>
+          </article>
+        </div>
+        <p class="gallery-note" data-en="For availability, pack sizes and prices, please contact us." data-hi="उपलब्धता, पैक साइज़ और कीमत के लिए कृपया हमसे संपर्क करें।">For availability, pack sizes and prices, please contact us.</p>
+      </div>
+    </section>
+
+
+    <section class="games-section" id="games">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow" data-en="Play and enjoy" data-hi="खेलें और आनंद लें">Play and enjoy</div>
+          <h2 data-en="Games Zone" data-hi="गेम्स ज़ोन">Games Zone</h2>
+          <p data-en="Take a fun break with four mini-games from Shree Mukesh Special." data-hi="श्री मुकेश स्पेशल के चार मज़ेदार छोटे गेम खेलें।">Take a fun break with four mini-games from Shree Mukesh Special.</p>
+        </div>
+        <div class="games-grid">
+          <article class="game-card reveal">
+            <h3 data-en="🍿 Catch the Snacks" data-hi="🍿 नमकीन पकड़ें">🍿 Catch the Snacks</h3>
+            <p data-en="Tap Catch as many times as you can in 15 seconds." data-hi="15 सेकंड में जितनी बार हो सके पकड़ें पर टैप करें।">Tap Catch as many times as you can in 15 seconds.</p>
+            <div class="game-stage"><div><div id="catchTimer" class="game-score">15 seconds</div><div id="catchScore" class="game-score">Score: 0</div></div></div>
+            <div class="game-actions"><button class="btn" id="catchStart" type="button" data-en="Start game" data-hi="गेम शुरू करें">Start game</button><button class="btn" id="catchTap" type="button" disabled data-en="Catch! 🍿" data-hi="पकड़ें! 🍿">Catch! 🍿</button></div>
+          </article>
+          <article class="game-card reveal">
+            <h3 data-en="🎡 Spin the Wheel" data-hi="🎡 पहिया घुमाएँ">🎡 Spin the Wheel</h3>
+            <p data-en="Spin for a fun message. This is a game only, not a real prize or discount." data-hi="मज़ेदार संदेश के लिए घुमाएँ। यह केवल गेम है, असली इनाम या छूट नहीं।">Spin for a fun message. This is a game only, not a real prize or discount.</p>
+            <div class="game-stage"><div><div class="wheel" id="wheelFace">SPIN</div><p id="wheelResult" aria-live="polite">Good luck!</p></div></div>
+            <div class="game-actions"><button class="btn" id="spinButton" type="button" data-en="Spin now" data-hi="अभी घुमाएँ">Spin now</button></div>
+          </article>
+          <article class="game-card reveal">
+            <h3 data-en="🧩 Memory Match" data-hi="🧩 याददाश्त गेम">🧩 Memory Match</h3>
+            <p data-en="Find all four matching pairs." data-hi="चारों मिलते-जुलते जोड़े खोजें।">Find all four matching pairs.</p>
+            <div class="game-stage"><div><div class="memory-grid" id="memoryGrid" aria-label="Memory matching cards"></div><p id="memoryStatus" aria-live="polite">Find the pairs!</p></div></div>
+            <div class="game-actions"><button class="btn" id="memoryReset" type="button" data-en="New game" data-hi="नया गेम">New game</button></div>
+          </article>
+          <article class="game-card reveal">
+            <h3 data-en="❓ Snack Quiz" data-hi="❓ नमकीन क्विज़">❓ Snack Quiz</h3>
+            <p data-en="Answer a quick fun question." data-hi="एक छोटा मज़ेदार सवाल हल करें।">Answer a quick fun question.</p>
+            <div class="game-stage"><div style="width:100%"><strong id="quizQuestion">Which one is a snack?</strong><div class="quiz-options" id="quizOptions"></div><p id="quizStatus" aria-live="polite"></p><div class="game-score" id="quizScore">Score: 0</div></div></div>
+            <div class="game-actions"><button class="btn" id="quizNext" type="button" data-en="Next question" data-hi="अगला सवाल">Next question</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-band" id="about">
+      <div class="wrap about-grid">
+        <div class="about-art reveal" aria-hidden="true">SHREE<br>MUKESH<br>SPECIAL</div>
+        <div class="reveal">
+          <div class="eyebrow" data-en="Our brand" data-hi="हमारा ब्रांड">Our brand</div>
+          <h2 data-en="A special choice for snack lovers" data-hi="नमकीन पसंद करने वालों के लिए खास">A special choice for snack lovers</h2>
+          <p class="muted" data-en="Welcome to Shree Mukesh Special. Browse our products and contact us for ordering and product information." data-hi="श्री मुकेश स्पेशल में आपका स्वागत है। हमारे उत्पाद देखें और ऑर्डर या जानकारी के लिए हमसे संपर्क करें।">Welcome to Shree Mukesh Special. Browse our products and contact us for ordering and product information.</p>
+          <a class="btn" href="https://wa.me/919334068022" target="_blank" rel="noopener" data-en="Contact us" data-hi="हमसे संपर्क करें">Contact us</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow" data-en="Customer feedback" data-hi="ग्राहकों की राय">Customer feedback</div>
+          <h2 data-en="Customer Reviews & Ratings" data-hi="ग्राहक समीक्षाएँ और रेटिंग">Customer Reviews & Ratings</h2>
+          <p data-en="We value your feedback. Submit your rating and review through WhatsApp." data-hi="आपकी राय हमारे लिए महत्वपूर्ण है। अपनी रेटिंग और समीक्षा व्हाट्सऐप पर भेजें।">We value your feedback. Submit your rating and review through WhatsApp.</p>
+        </div>
+        <div class="review-grid">
+          <div class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <strong data-en="Your review could appear here" data-hi="आपकी समीक्षा यहाँ दिखाई जा सकती है">Your review could appear here</strong>
+            <p data-en="Add a real customer review here after receiving their permission." data-hi="ग्राहक की अनुमति मिलने के बाद उनकी वास्तविक समीक्षा यहाँ जोड़ें।">Add a real customer review here after receiving their permission.</p>
+          </div>
+          <div class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <strong data-en="Customer feedback" data-hi="ग्राहक प्रतिक्रिया">Customer feedback</strong>
+            <p data-en="No customer testimonial has been published in this space yet." data-hi="अभी तक यहाँ कोई ग्राहक प्रशंसापत्र प्रकाशित नहीं किया गया है।">No customer testimonial has been published in this space yet.</p>
+          </div>
+          <div class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <strong data-en="Share your experience" data-hi="अपना अनुभव साझा करें">Share your experience</strong>
+            <p data-en="Send us your feedback using the form below." data-hi="नीचे दिए गए फ़ॉर्म से अपनी राय भेजें।">Send us your feedback using the form below.</p>
+          </div>
+        </div>
+        <form class="review-form reveal" id="reviewForm">
+          <h3 data-en="Write a review" data-hi="समीक्षा लिखें">Write a review</h3>
+          <label for="reviewName" data-en="Your name" data-hi="आपका नाम">Your name</label>
+          <input id="reviewName" name="name" required maxlength="60" placeholder="Name">
+          <label data-en="Your rating" data-hi="आपकी रेटिंग">Your rating</label>
+          <div class="rating-pick" aria-label="Choose a rating">
+            <input type="radio" id="star5" name="rating" value="5" required><label for="star5" title="5 stars">★</label>
+            <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 stars">★</label>
+            <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 stars">★</label>
+            <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 stars">★</label>
+            <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 star">★</label>
+          </div>
+          <label for="reviewText" data-en="Your review" data-hi="आपकी समीक्षा">Your review</label>
+          <textarea id="reviewText" name="review" rows="4" required maxlength="500" placeholder="Write your feedback..."></textarea>
+          <button class="btn" type="submit" data-en="Send review on WhatsApp" data-hi="व्हाट्सऐप पर समीक्षा भेजें">Send review on WhatsApp</button>
+          <p class="muted" style="font-size:.85rem" data-en="Reviews are sent to the business for approval; this static website does not publish or store them automatically." data-hi="समीक्षाएँ मंज़ूरी के लिए व्यवसाय को भेजी जाती हैं; यह वेबसाइट उन्हें अपने-आप प्रकाशित या सेव नहीं करती।">Reviews are sent to the business for approval; this static website does not publish or store them automatically.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow" data-en="We are here to help" data-hi="हम आपकी सहायता के लिए हैं">We are here to help</div>
+          <h2 data-en="Contact Shree Mukesh Special" data-hi="श्री मुकेश स्पेशल से संपर्क करें">Contact Shree Mukesh Special</h2>
+          <p data-en="Call or WhatsApp us for orders and enquiries." data-hi="ऑर्डर और पूछताछ के लिए हमें कॉल या व्हाट्सऐप करें।">Call or WhatsApp us for orders and enquiries.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <h3 data-en="Call or WhatsApp" data-hi="कॉल या व्हाट्सऐप करें">Call or WhatsApp</h3>
+            <p>+91 9334068022</p>
+            <a class="btn" href="tel:+919334068022" data-en="Call now" data-hi="अभी कॉल करें">Call now</a>
+            <a class="btn" href="https://wa.me/919334068022" target="_blank" rel="noopener" data-en="WhatsApp us" data-hi="व्हाट्सऐप करें">WhatsApp us</a>
+            <p class="map-help" data-en="Business address: add your shop's exact address in the map link below." data-hi="व्यवसाय का पता: नीचे दिए गए मैप लिंक में अपनी दुकान का सही पता जोड़ें।">Business address: add your shop's exact address in the map link below.</p>
+          </div>
+          <div class="map-card reveal">
+            <h3 data-en="Find us on Google Maps" data-hi="गूगल मैप्स पर हमें खोजें">Find us on Google Maps</h3>
+            <!-- Replace YOUR_BUSINESS_ADDRESS with the exact shop address or Google Maps embed URL. -->
+            <iframe title="Google Maps location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=YOUR_BUSINESS_ADDRESS&output=embed"></iframe>
+            <p class="map-help" data-en="The map is a placeholder until you add your exact business address." data-hi="सही व्यवसाय का पता जोड़ने तक यह मैप केवल एक प्लेसहोल्डर है।">The map is a placeholder until you add your exact business address.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Shree Mukesh Special. <span data-en="All rights reserved." data-hi="सर्वाधिकार सुरक्षित।">All rights reserved.</span>
+  </footer>
+  <a class="whatsapp-float" href="https://wa.me/919334068022" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+
+  <script>
+    // English/Hindi language toggle
+    let currentLanguage = "en";
+    const languageButton = document.getElementById("languageToggle");
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      document.querySelectorAll("[data-en][data-hi]").forEach(element => {
+        element.textContent = element.dataset[language];
+      });
+      languageButton.textContent = language === "en" ? "हिंदी" : "English";
+    }
+    languageButton.addEventListener("click", () => {
+      setLanguage(currentLanguage === "en" ? "hi" : "en");
+    });
+
+    // Product category filters
+    const filterButtons = document.querySelectorAll(".filter");
+    const productCards = document.querySelectorAll(".product");
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const category = button.dataset.filter;
+        productCards.forEach(card => {
+          card.hidden = category !== "all" && card.dataset.category !== category;
+        });
+      });
+    });
+
+    // Reveal sections as visitors scroll
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+
+    // Send customer review to the business WhatsApp number for review/approval.
+    document.getElementById("reviewForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const name = document.getElementById("reviewName").value.trim();
+      const rating = form.querySelector('input[name="rating"]:checked')?.value;
+      const review = document.getElementById("reviewText").value.trim();
+      if (!rating) {
+        alert(currentLanguage === "en" ? "Please choose a star rating." : "कृपया स्टार रेटिंग चुनें।");
+        return;
+      }
+      const message = `Customer review for Shree Mukesh Special\nName: ${name}\nRating: ${rating}/5\nReview: ${review}`;
+      window.open("https://wa.me/919334068022?text=" + encodeURIComponent(message), "_blank", "noopener");
+    });
+
+    // Catch the Snacks: 15-second tap challenge.
+    let catchPoints = 0, catchRemaining = 15, catchInterval = null;
+    const catchTimer = document.getElementById("catchTimer");
+    const catchScore = document.getElementById("catchScore");
+    const catchTap = document.getElementById("catchTap");
+    document.getElementById("catchStart").addEventListener("click", () => {
+      clearInterval(catchInterval); catchPoints = 0; catchRemaining = 15;
+      catchScore.textContent = (currentLanguage === "en" ? "Score: " : "स्कोर: ") + catchPoints;
+      catchTimer.textContent = currentLanguage === "en" ? "15 seconds" : "15 सेकंड";
+      catchTap.disabled = false;
+      catchInterval = setInterval(() => {
+        catchRemaining--;
+        catchTimer.textContent = currentLanguage === "en" ? catchRemaining + " seconds" : catchRemaining + " सेकंड";
+        if (catchRemaining <= 0) {
+          clearInterval(catchInterval); catchTap.disabled = true;
+          catchTimer.textContent = currentLanguage === "en" ? "Time's up!" : "समय समाप्त!";
+        }
+      }, 1000);
+    });
+    catchTap.addEventListener("click", () => {
+      if (catchRemaining > 0) { catchPoints++; catchScore.textContent = (currentLanguage === "en" ? "Score: " : "स्कोर: ") + catchPoints; }
+    });
+
+    // Spin the Wheel: playful messages only; no prize is promised.
+    const wheelMessages = ["Great energy!", "Snack time!", "You are a star!", "Keep smiling!"];
+    document.getElementById("spinButton").addEventListener("click", () => {
+      const result = wheelMessages[Math.floor(Math.random() * wheelMessages.length)];
+      document.getElementById("wheelFace").style.transform = "rotate(" + (360 + Math.floor(Math.random()*720)) + "deg)";
+      document.getElementById("wheelFace").style.transition = "transform 1s ease";
+      document.getElementById("wheelResult").textContent = currentLanguage === "en" ? result : ({"Great energy!":"बहुत बढ़िया!","Snack time!":"नमकीन का समय!","You are a star!":"आप सितारे हैं!","Keep smiling!":"मुस्कुराते रहें!"}[result]);
+    });
+
+    // Memory Match game.
+    let memoryValues = [], memoryOpen = [], memoryMatched = [];
+    function setupMemory() {
+      memoryValues = ["🍿","🥨","🥜","🌶️","🍿","🥨","🥜","🌶️"].sort(() => Math.random() - .5);
+      memoryOpen = []; memoryMatched = [];
+      const grid = document.getElementById("memoryGrid"); grid.innerHTML = "";
+      memoryValues.forEach((value, index) => {
+        const button = document.createElement("button"); button.type = "button"; button.className = "memory-tile"; button.textContent = "?";
+        button.setAttribute("aria-label", "Hidden card " + (index + 1));
+        button.addEventListener("click", () => {
+          if (memoryOpen.length >= 2 || memoryOpen.includes(index) || memoryMatched.includes(index)) return;
+          button.textContent = value; memoryOpen.push(index);
+          if (memoryOpen.length === 2) {
+            const [a,b] = memoryOpen;
+            if (memoryValues[a] === memoryValues[b]) {
+              memoryMatched.push(a,b); memoryOpen = [];
+              document.getElementById("memoryStatus").textContent = currentLanguage === "en" ? "Match found!" : "जोड़ा मिल गया!";
+              if (memoryMatched.length === memoryValues.length) document.getElementById("memoryStatus").textContent = currentLanguage === "en" ? "You matched every pair! 🎉" : "आपने सभी जोड़े खोज लिए! 🎉";
+            } else {
+              document.getElementById("memoryStatus").textContent = currentLanguage === "en" ? "Try again!" : "फिर कोशिश करें!";
+              setTimeout(() => { [a,b].forEach(i => { grid.children[i].textContent = "?"; }); memoryOpen = []; }, 750);
+            }
+          }
+        }); grid.appendChild(button);
+      });
+      document.getElementById("memoryStatus").textContent = currentLanguage === "en" ? "Find the pairs!" : "जोड़े खोजें!";
+    }
+    document.getElementById("memoryReset").addEventListener("click", setupMemory); setupMemory();
+
+    // Snack Quiz.
+    const quizQuestions = [
+      {q:"Which one is a snack?",hi:"इनमें से नमकीन कौन-सा है?",a:["Mixture","Notebook","Pillow","Shoe"],h:["मिक्सचर","कॉपी","तकिया","जूता"],correct:0},
+      {q:"Which item is used to add heat to food?",hi:"खाने में तीखापन किससे आता है?",a:["Sugar","Chilli","Water","Rice"],h:["चीनी","मिर्च","पानी","चावल"],correct:1},
+      {q:"What do we use to pack snacks?",hi:"नमकीन पैक करने के लिए क्या उपयोग करते हैं?",a:["Packet","Cup","Book","Spoon"],h:["पैकेट","कप","किताब","चम्मच"],correct:0}
+    ];
+    let quizIndex = 0, quizPoints = 0, quizAnswered = false;
+    function showQuiz() {
+      const item = quizQuestions[quizIndex];
+      document.getElementById("quizQuestion").textContent = currentLanguage === "en" ? item.q : item.hi;
+      const options = document.getElementById("quizOptions"); options.innerHTML = ""; quizAnswered = false;
+      item.a.forEach((answer, i) => {
+        const button = document.createElement("button"); button.type = "button"; button.textContent = currentLanguage === "en" ? answer : item.h[i];
+        button.addEventListener("click", () => {
+          if (quizAnswered) return; quizAnswered = true;
+          if (i === item.correct) { quizPoints++; document.getElementById("quizStatus").textContent = currentLanguage === "en" ? "Correct! 🎉" : "सही जवाब! 🎉"; }
+          else document.getElementById("quizStatus").textContent = currentLanguage === "en" ? "Good try!" : "अच्छी कोशिश!";
+          document.getElementById("quizScore").textContent = (currentLanguage === "en" ? "Score: " : "स्कोर: ") + quizPoints;
+        }); options.appendChild(button);
+      });
+      document.getElementById("quizStatus").textContent = "";
+      document.getElementById("quizScore").textContent = (currentLanguage === "en" ? "Score: " : "स्कोर: ") + quizPoints;
+    }
+    document.getElementById("quizNext").addEventListener("click", () => { quizIndex = (quizIndex + 1) % quizQuestions.length; if (quizIndex === 0) quizPoints = 0; showQuiz(); });
+    showQuiz();
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
