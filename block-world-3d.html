@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Block World 3D</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif;background:#87ceeb;touch-action:none}
+#game{display:block;width:100%;height:100%}
+#top{position:fixed;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:8px;z-index:3;pointer-events:none}
+.panel{background:#17202bd9;color:white;padding:8px 10px;border-radius:10px;font-size:13px;pointer-events:auto}
+button{border:0;border-radius:9px;padding:9px 12px;background:#f3f4f6;color:#111;font-weight:bold;font-size:13px}
+#mode{background:#ffd34e}#help{position:fixed;top:54px;left:50%;transform:translateX(-50%);z-index:3;color:white;background:#17202bbd;padding:6px 9px;border-radius:8px;font-size:12px;white-space:nowrap}
+#cross{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;color:white;font-size:26px;text-shadow:0 1px 4px #000;pointer-events:none}
+#controls{position:fixed;bottom:12px;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:end;padding:0 12px;pointer-events:none}
+.pad{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px);gap:4px;pointer-events:auto}
+.pad button,.actions button{background:#17202bd9;color:white;border:1px solid #ffffff66;min-width:44px;min-height:44px;font-size:17px;touch-action:none}
+.pad .up{grid-column:2}.pad .left{grid-column:1;grid-row:2}.pad .down{grid-column:2;grid-row:2}.pad .right{grid-column:3;grid-row:2}
+.actions{display:flex;flex-direction:column;gap:6px;pointer-events:auto}.actions button{font-size:12px;padding:8px}
+#hotbar{position:fixed;bottom:125px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:3}
+.slot{width:43px;height:43px;border:2px solid #ffffff88;border-radius:7px;background:#17202bd9;color:white;font-size:10px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.slot.active{border:3px solid #ffe34d;background:#35465a}
+#status{position:fixed;left:10px;bottom:8px;z-index:3;color:white;background:#17202bd9;border-radius:8px;padding:6px 9px;font-size:12px}
+@media(min-width:800px){.pad{grid-template-columns:repeat(3,54px);grid-template-rows:repeat(2,54px)}.pad button,.actions button{font-size:15px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="top">
+ <div class="panel"><b>BLOCK WORLD 3D</b><br><span id="inventory">Blocks: 24</span></div>
+ <div class="panel"><button id="mode">Creative</button> <button id="reset">New World</button></div>
+</div>
+<div id="help">Drag the screen to look • Use buttons to move</div>
+<div id="cross">+</div>
+<div id="hotbar"></div>
+<div id="controls">
+ <div class="pad">
+  <button class="up" data-move="forward">▲</button>
+  <button class="left" data-move="left">◀</button>
+  <button class="down" data-move="back">▼</button>
+  <button class="right" data-move="right">▶</button>
+ </div>
+ <div class="actions">
+  <button id="jump">JUMP</button>
+  <button id="break">BREAK</button>
+  <button id="place">PLACE</button>
+ </div>
+</div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const canvas=document.querySelector('#game');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x87ceeb);
+scene.fog=new THREE.Fog(0x87ceeb,22,58);
+const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,100);
+camera.position.set(0,3,7);
+scene.add(new THREE.HemisphereLight(0xffffff,0x71835b,2));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(-12,22,10);sun.castShadow=true;scene.add(sun);
+const materials={
+ grass:new THREE.MeshLambertMaterial({color:0x55a83b}),
+ dirt:new THREE.MeshLambertMaterial({color:0x80502c}),
+ stone:new THREE.MeshLambertMaterial({color:0x858b91}),
+ wood:new THREE.MeshLambertMaterial({color:0x98602f}),
+ leaves:new THREE.MeshLambertMaterial({color:0x267a35}),
+ sand:new THREE.MeshLambertMaterial({color:0xd8c17b})
+};
+const names=['grass','dirt','stone','wood','leaves','sand'];
+const colors=['🟩','🟫','⬜','🪵','🌿','🟨'];
+const world=new Map(), blockMeshes=[];
+const key=(x,y,z)=>`${x},${y},${z}`;
+const cube=new THREE.BoxGeometry(1,1,1);
+function addBlock(x,y,z,type){
+ const k=key(x,y,z);if(world.has(k))return;
+ const m=new THREE.Mesh(cube,materials[type]||materials.grass);
+ m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;m.userData={x,y,z,type};
+ scene.add(m);world.set(k,m);blockMeshes.push(m);return m;
+}
+function removeBlock(m){if(!m)return;world.delete(key(m.userData.x,m.userData.y,m.userData.z));scene.remove(m);const i=blockMeshes.indexOf(m);if(i>=0)blockMeshes.splice(i,1);}
+function makeWorld(){
+ for(const m of [...blockMeshes])removeBlock(m);
+ for(let x=-13;x<=13;x++)for(let z=-13;z<=13;z++){
+  const h=Math.floor( Math.sin(x*.35)*1.0 + Math.cos(z*.29)*.8 );
+  for(let y=-2;y<=h;y++)addBlock(x,y,z,y===h?'grass':(y<h-2?'stone':'dirt'));
+  if((x*x+z*z)>18 && Math.random()<.045){
+   for(let y=h+1;y<=h+3;y++)addBlock(x,y,z,'wood');
+   for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)for(let dy=2;dy<=4;dy++)
+    if(Math.abs(dx)+Math.abs(dz)+(dy===4?1:0)<5 && Math.random()>.12)addBlock(x+dx,h+dy,z+dz,'leaves');
+  }
+ }
+ camera.position.set(0,4,8);yaw=0;pitch=0;camera.rotation.set(0,0,0);
+}
+let mode='Creative',selected='grass',inventory={grass:24,dirt:24,stone:24,wood:16,leaves:12,sand:12};
+const hotbar=document.querySelector('#hotbar');
+function drawBar(){hotbar.innerHTML='';names.forEach((n)=>{const b=document.createElement('button');b.className='slot'+(n===selected?' active':'');b.innerHTML=colors[names.indexOf(n)]+'<small>'+n+'</small>';b.onclick=()=>{selected=n;drawBar()};hotbar.appendChild(b)});document.querySelector('#inventory').textContent=mode==='Creative'?'Unlimited blocks':'Blocks: '+Object.values(inventory).reduce((a,b)=>a+b,0)}
+drawBar();
+document.querySelector('#mode').onclick=()=>{mode=mode==='Creative'?'Survival':'Creative';document.querySelector('#mode').textContent=mode;drawBar()};
+document.querySelector('#reset').onclick=()=>{inventory={grass:24,dirt:24,stone:24,wood:16,leaves:12,sand:12};makeWorld();drawBar()};
+makeWorld();
+
+let yaw=0,pitch=0,vy=0,onGround=false;
+const held={forward:false,back:false,left:false,right:false};
+document.querySelectorAll('[data-move]').forEach(b=>{
+ const k=b.dataset.move;
+ b.addEventListener('pointerdown',e=>{e.preventDefault();held[k]=true;b.setPointerCapture(e.pointerId)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>held[k]=false));
+});
+document.querySelector('#jump').addEventListener('pointerdown',e=>{e.preventDefault();if(onGround){vy=7;onGround=false}});
+let lookPointer=null,lastX=0,lastY=0;
+canvas.addEventListener('pointerdown',e=>{lookPointer=e.pointerId;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(lookPointer!==e.pointerId)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.004;pitch=Math.max(-1.35,Math.min(1.35,pitch-dy*.004));});
+canvas.addEventListener('pointerup',()=>lookPointer=null);canvas.addEventListener('pointercancel',()=>lookPointer=null);
+const ray=new THREE.Raycaster();
+function target(){camera.updateMatrixWorld();ray.setFromCamera(new THREE.Vector2(0,0),camera);return ray.intersectObjects(blockMeshes,false)[0]||null}
+function breakBlock(){const hit=target();if(!hit)return;const m=hit.object;if(m.position.y<=-2)return;const t=m.userData.type;if(mode==='Survival')inventory[t]=(inventory[t]||0)+1;removeBlock(m);drawBar()}
+function placeBlock(){const hit=target();if(!hit)return;const p=hit.object.position.clone().add(hit.face.normal);const x=Math.round(p.x),y=Math.round(p.y),z=Math.round(p.z);if(world.has(key(x,y,z)))return;if(mode==='Survival'&&(inventory[selected]||0)<=0)return;
+ // Prevent placing a block directly inside the player.
+ const dx=Math.abs(x-camera.position.x),dy=Math.abs(y-camera.position.y),dz=Math.abs(z-camera.position.z);
+ if(dx<.8&&dz<.8&&dy<1.8)return;
+ addBlock(x,y,z,selected);if(mode==='Survival')inventory[selected]--;drawBar()}
+document.querySelector('#break').onclick=breakBlock;document.querySelector('#place').onclick=placeBlock;
+function groundHeight(x,z){let best=-3;for(const m of blockMeshes){if(Math.abs(m.position.x-x)<.48&&Math.abs(m.position.z-z)<.48&&m.position.y<camera.position.y&&m.position.y>best)best=m.position.y}return best+1.65}
+let last=performance.now();
+function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;
+ camera.rotation.order='YXZ';camera.rotation.y=yaw;camera.rotation.x=pitch;
+ const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
+ const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+ const move=new THREE.Vector3();if(held.forward)move.add(forward);if(held.back)move.sub(forward);if(held.right)move.add(right);if(held.left)move.sub(right);
+ if(move.lengthSq())move.normalize().multiplyScalar(5*dt);
+ camera.position.x+=move.x;camera.position.z+=move.z;
+ const floor=groundHeight(camera.position.x,camera.position.z);
+ vy-=18*dt;camera.position.y+=vy*dt;
+ if(camera.position.y<floor){camera.position.y=floor;vy=0;onGround=true}else onGround=false;
+ renderer.render(scene,camera);
+}
+requestAnimationFrame(animate);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script>
+</body>
+</html>
